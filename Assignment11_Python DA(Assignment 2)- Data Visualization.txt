@@ -1,0 +1,106 @@
+ASSIGNMENT 11 : Python DA Assignment 2 - Data Visualization
+------------------------------------------------------------
+This assignment focuses on data analysis and visualization using Python. It uses the NYC Taxis dataset to clean missing values and create different visualizations using Matplotlib, Pandas, and Seaborn. The main aim is to understand data patterns, trends, and relationships through graphs and charts.
+
+1) Loading the Taxis Dataset
+      In this step, the Taxis dataset is imported into the Python environment using the Seaborn library. Seaborn is a powerful data visualization library in Python that provides various built-in datasets for data analysis and visualization. First, the library is imported using import seaborn as sns, where sns is used as an alias to make the code shorter and easier to write. After importing the library, the load_dataset("taxis") function is used to access and load the Taxis dataset. The loaded dataset is assigned to a variable named df, which represents a DataFrame. This dataset provides details about taxi trips such as pickup and drop-off dates, passenger numbers, travel distance, fare amount, tips, toll charges, total payment, payment type, and taxi colour,pickup zone,dropoff zone. Loading this dataset is an important initial step because it provides the necessary information for conducting further data analysis. Once the dataset is loaded, it can be used to perform data cleaning, statistical calculations, exploratory data analysis, and graphical visualization to understand taxi travel patterns and identify useful insights from the data.
+
+===============================================================================================================================================================================================
+
+2) Handling Missing Values
+
+★ Check for missing values in the dataset and identify columns with missing data.
+      In this step, we check the Taxis dataset for missing values to identify columns that contain empty or unavailable data. Missing values can affect the accuracy of data analysis and visualization. The isnull() function is used to detect missing values, while the sum() function counts the total missing values in each column. This helps us understand the completeness of the dataset and prepare it for further analysis.The output is shown below,
+pickup              0
+dropoff             0
+passengers          0
+distance            0
+fare                0
+tip                 0
+tolls               0
+total               0
+color               0
+payment            44
+pickup_zone        26
+dropoff_zone       45
+pickup_borough     26
+dropoff_borough    45
+dtype: int64
+
+
+★ Impute missing values using appropriate strategies based on the column type (e.g.,using mean, median, or mode for numerical columns, and mode for categorical columns).
+      This means that any empty or unavailable values in the dataset are filled with suitable replacement values instead of leaving them blank. For numerical columns, such as fare, distance, and passenger count, the median value is used to fill missing data. For categorical columns, such as payment type and taxi colour, the most frequently occurring value (mode) is used as a replacement. This process helps reduce missing data, maintain consistency, and improve the quality of the dataset. As a result, the dataset becomes more complete and ready for accurate analysis and visualization.The output is shown below,
+
+Missing Values After Imputation:
+pickup             0
+dropoff            0
+passengers         0
+distance           0
+fare               0
+tip                0
+tolls              0
+total              0
+color              0
+payment            0
+pickup_zone        0
+dropoff_zone       0
+pickup_borough     0
+dropoff_borough    0
+dtype: int64
+
+
+★ For columns that are critical and cannot be reasonably imputed, remove rows with missing values to maintain data integrity.
+      In this step, missing values in essential columns of the dataset are identified and removed to ensure the accuracy and reliability of the analysis. Certain columns contain important information that cannot be estimated or replaced appropriately. If these missing values are filled with mean, median, or mode, they may affect the actual meaning of the data and lead to incorrect results. To avoid this problem, the dropna() function is used to delete the entire rows that contain missing values in the selected important columns. The subset parameter helps specify which columns should be checked, such as pickup and dropoff. Only rows with missing values in these selected columns are removed, while the other complete records are retained. This process helps maintain data integrity and ensures that the dataset is clean, consistent, and ready for further analysis and visualization.
+
+===============================================================================================================================================================================================
+
+3) Visualizations using Matplotlib/Pandas Plot:
+
+★ Line Chart : Plot a line chart to visualize the fare over time, using the pickup timestamp as the x-axis and fare as the y-axis. Ensure the pickup column is converted to a datetime format before plotting.
+
+      A line chart is used to visualize how taxi fares change over time. In this chart, the pickup timestamp is displayed on the X-axis, while the fare amount is displayed on the Y-axis. Before plotting the chart, the pickup column is converted into datetime format using pd.to_datetime(). This helps Python recognize the pickup values as dates and times. The Matplotlib library is then used to create the line chart. The chart helps identify changes and trends in taxi fares over different pickup times.
+
+
+★ Bar Chart: Create a bar chart to show the total fare for each pickup_borough. Group the data by pickup_borough and sum the fare for each group.
+
+      In this step, a bar chart is created to visualize the total taxi fare collected from each pickup borough. First, the dataset is grouped using the pickup_borough column, and the fare values are added together using the groupby() and sum() functions. The Matplotlib library is then used to create a bar chart. The pickup boroughs are displayed on the X-axis, while the total fare is displayed on the Y-axis. This chart helps compare the total fare collected from different boroughs and identify which borough generates the highest taxi fare.
+
+
+★ Pie Chart : Plot a pie chart showing the distribution of trips based on the payment method (creditcard, cash, etc.). Each slice should represent the count of trips for a specific payment method.
+
+      In this step, a pie chart is created to visualize the distribution of taxi trips based on different payment methods, such as credit card and cash. First, the payment column is grouped, and the number of trips for each payment method is counted using the value_counts() function. The Matplotlib library is then used to create a pie chart, where each slice represents the number of trips made using a particular payment method. Different colours are used to distinguish the payment categories, and percentage labels are displayed to show their contribution to the total number of trips. This chart helps understand the most commonly used payment method among taxi passengers.
+
+
+★ Histogram : Create a histogram to visualize the distribution of distance. Customize the number of bins for better granularity and ensure the plot is easy to interpret.
+     
+      In this step, a histogram is created to visualize the distribution of taxi trip distances. The distance column is used to show how frequently different trip distances occur in the dataset. The Matplotlib library's hist() function is used to create the histogram. The number of bins is set to 30 to divide the distance values into smaller intervals and provide better visualization. The X-axis represents the trip distance, while the Y-axis represents the frequency of trips. Different colours and labels are added to make the chart clear and easy to understand. This histogram helps identify common trip distances and understand the overall distribution of taxi journeys.
+
+
+★ Box Plot : Plot a box plot to visualize the distribution of tip amounts for each pickup_borough. Use pickup_borough as the categorical axis and tip as the numeric axis.
+      In this step, a box plot is created to visualize the distribution of taxi tip amounts across different pickup boroughs. The pickup_borough column is used as the categorical axis, while the tip column represents the numerical values. The Seaborn library's boxplot() function is used to create the chart. The box plot displays the median, lower and upper quartiles, and possible outliers in the tip amounts for each borough. Different boroughs can be compared to understand variations in tipping behaviour among passengers. This visualization helps identify which boroughs have higher or lower tip amounts and whether unusual tip values are present.
+
+==============================================================================================================================================================================================
+
+4) Visualizations using Seaborn:
+
+★ Count Plot : Create a count plot to visualize the number of trips in each pickup_borough. The x-axis should represent the boroughs, and the y-axis should show the count of trips.
+      In this step, a count plot is created to visualize the number of taxi trips in each pickup borough. The Seaborn library's countplot() function is used to count the occurrences of each category in the pickup_borough column. The X-axis represents the different pickup boroughs, while the Y-axis represents the number of trips. Different colours are used to make the chart more attractive and easier to understand. This visualization helps compare the number of taxi trips across different boroughs and identify which borough has the highest and lowest number of pickups.
+
+
+★ Scatter Plot : Plot a scatter plot to show the relationship between distance and fare. Use distance on the x-axis and fare on the y-axis to visualize any correlation. Color the points based on the pickup_borough to differentiate the trips by their respective boroughs.
+      In this step, a scatter plot is created to visualize the relationship between taxi trip distance and fare amount. The distance column is used on the X-axis, while the fare column is used on the Y-axis. The Seaborn library's scatterplot() function is used to create the chart. The hue parameter is set to pickup_borough to represent different boroughs using different colours. Each point represents an individual taxi trip. This visualization helps identify whether longer trips generally have higher fares and understand the correlation between distance and fare across different pickup boroughs.
+
+
+★ Heatmap : Plot a heatmap to visualize the correlation between numerical variables such as distance, fare, tip, tolls, and total. Use a correlation matrix to highlight the relationships.
+      In this step, a heatmap is created to visualize the correlation between numerical variables such as distance, fare, tip, tolls, and total. First, a correlation matrix is calculated using the corr() function in Pandas. The Seaborn library's heatmap() function is then used to display the correlation matrix in graphical form. Different colours represent the strength and direction of relationships between variables. The annot=True parameter displays the correlation values inside each cell, while cmap is used to set the colour scheme. This visualization helps identify positive and negative correlations between numerical variables and understand how different factors are related to taxi fares.
+
+
+★ Pair Plot : Create a pair plot to visualize the pairwise relationships between distance, fare, tip, and total. Color the data points according to the pickup_zone method to compare how different zones affect these variables.
+      A pair plot is used to visualize the relationships between multiple numerical variables: distance, fare, tip, and total. It creates scatter plots to show the relationship between each pair of variables and distribution plots along the diagonal. The hue='pickup_zone' parameter assigns different colors to the data points based on their pickup zone, making it easier to compare patterns across different zones.
+
+
+★ Violin Plot : Plot a violin plot to show the distribution of fare for each payment method. Use the payment method as the categorical axis and fare as the numeric axis to visualize its distribution.
+      A violin plot is used to visualize the distribution of taxi fares for each payment method. The payment column is used as the categorical axis (X-axis), while the fare column is used as the numerical axis (Y-axis). The violin shape shows the distribution and density of fare amounts for each payment method, making it easier to compare fare patterns.
+
+
+The analysis was performed using the Seaborn Taxi dataset to understand taxi trip patterns, fare amounts, payment methods, and pickup locations. Missing values were identified and handled appropriately. Various visualizations, including line charts, bar charts, pie charts, histograms, box plots, scatter plots, heatmaps, pair plots, and violin plots, were created using Matplotlib and Seaborn.
